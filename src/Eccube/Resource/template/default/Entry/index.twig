@@ -1,3 +1,18 @@
+                        {# 職業選択フィールド #}
+                        {# 性別選択フィールド #}
+                        {# 生年月日入力フィールド #}
+                        {# パスワード入力フィールド（確認用含む） #}
+                        {# メールアドレス入力フィールド（確認用含む） #}
+                        {# 電話番号入力フィールド #}
+                                {# 郵便番号入力（自動住所入力機能付き） #}
+                        {# 住所入力フィールド（郵便番号自動入力対応） #}
+                        {# 会社名入力フィールド（任意項目） #}
+                        {# フリガナ入力フィールド #}
+会員登録画面のテンプレート
+- 新規会員登録フォームの表示
+- 入力項目：氏名、フリガナ、会社名、住所、電話番号、メールアドレス、パスワード、生年月日、性別、職業
+- 利用規約への同意チェック
+- 郵便番号自動入力機能（yubinbango.js）
 {#
 This file is part of EC-CUBE
 
@@ -15,20 +30,28 @@ file that was distributed with this source code.
 {% form_theme form 'Form/form_div_layout.twig' %}
 
 {% block javascript %}
+{# 郵便番号自動入力用のJavaScriptライブラリを読み込み #}
     <script src="//yubinbango.github.io/yubinbango/yubinbango.js" charset="UTF-8"></script>
 {% endblock javascript %}
 
 {% block main %}
     <div class="ec-registerRole">
+        {# ページヘッダー #}
+
         <div class="ec-pageHeader">
             <h1>{{ 'front.entry.title'|trans }}</h1>
         </div>
         <div class="ec-off1Grid">
             <div class="ec-off1Grid__cell">
+                {# 会員登録フォーム（郵便番号自動入力対応） #}
                 <form method="post" action="{{ url('entry') }}" novalidate class="h-adr">
+                    {# 郵便番号自動入力用の国名設定 #}
+
                     <span class="p-country-name" style="display:none;">Japan</span>
                     {{ form_widget(form._token) }}
                     <div class="ec-borderedDefs">
+                        {# 氏名入力フィールド #}
+
                         <dl>
                             <dt>
                                 {{ form_label(form.name, 'common.name', { 'label_attr': { 'class': 'ec-label' }}) }}
@@ -180,6 +203,8 @@ file that was distributed with this source code.
                             </dd>
                         </dl>
                         {# エンティティ拡張の自動出力 #}
+                        {# エンティティ拡張による自動出力フィールド #}
+
                         {% for f in form|filter(f => f.vars.eccube_form_options.auto_render) %}
                             {% if f.vars.eccube_form_options.form_theme %}
                                 {% form_theme f f.vars.eccube_form_options.form_theme %}
@@ -201,7 +226,10 @@ file that was distributed with this source code.
                         {% endfor %}
                     </div>
                     <div class="ec-registerRole__actions">
+                    {# フォーム送信ボタンエリア #}
                         <div class="ec-checkbox{{ has_errors(form.user_policy_check) ? ' error' }}">
+                        {# 利用規約同意チェックボックス #}
+
                             <label>
                                 {{ form_widget(form.user_policy_check) }}
                                 {{ 'front.entry.agree_with_terms'|trans({ '%url%': url('help_agreement') })|raw }}
@@ -211,7 +239,9 @@ file that was distributed with this source code.
                         <div class="ec-off4Grid">
                             <div class="ec-off4Grid__cell">
                                 <button class="ec-blockBtn--action" type="submit" name="mode" value="confirm">{{ 'front.entry.agree'|trans }}</button>
+                                {# 同意して確認画面へ進むボタン #}
                                 <a class="ec-blockBtn--cancel" href="{{ url('homepage') }}">{{ 'front.entry.disagree'|trans }}</a>
+                                {# トップページに戻るボタン #}
                             </div>
                         </div>
                     </div>
